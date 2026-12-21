@@ -9,6 +9,7 @@
 <meta property="og:description" content="AI-powered short-form video ads for businesses.">
 <meta property="og:type" content="website">
 <meta name="google-site-verification" content="QAh9pSbgEfXK5mUySMPUo8cw9YoJxbUR6Zfb7RXHR2A" />
+<meta name="google-site-verification" content="rKBVVFEB20-urju1nvN8Y0FRJH2f_X--ieMcjxAl7Wo" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
@@ -20,7 +21,7 @@
 *{box-sizing:inherit;margin:0;padding:0}
 html{scroll-behavior:smooth; scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
 body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;overflow-x:hidden}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+@media (prefers-reduced-motion:reduce){*:not(.avail-dot):not(.clap):not(.wa-float):not(.tier-ico):not(.up-ico):not(.back-to-top){animation-duration:.001ms!important;transition-duration:.001ms!important}}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 a{color:inherit;text-decoration:none}
 
@@ -133,7 +134,7 @@ section.wrap{padding-top:88px;padding-bottom:64px}
 .contact-hook svg{width:26px;height:26px;flex-shrink:0}
 .contact-subhook{margin-top:10px;margin-bottom:36px;color:var(--muted);font-size:15.5px}
 .avail-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:7px 16px;font-size:13.5px;color:var(--ink);margin-bottom:32px}
-.avail-dot{width:8px;height:8px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 0 rgba(46,204,113,.6);animation:pulse 1.8s infinite}
+.avail-dot{width:8px;height:8px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 0 rgba(46,204,113,.6);animation:dotglow 1.8s ease-in-out infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,204,113,.55)}70%{box-shadow:0 0 0 8px rgba(46,204,113,0)}100%{box-shadow:0 0 0 0 rgba(46,204,113,0)}}
 @media (max-width:760px){.avail-badge{margin-inline:auto}}
 
@@ -194,13 +195,56 @@ footer .gold{color:var(--gold2)}
 .navlinks .nav-cta{margin-top:20px;text-align:center;padding:14px;font-size:15px;color:#171410;background:linear-gradient(135deg,#f3ede0,#e4d8bf)}
 .navlinks .nav-cta:hover{color:#171410;background:linear-gradient(135deg,#f3ede0,#e4d8bf)}
 }
+@keyframes dotglow{0%,100%{box-shadow:0 0 0 1px rgba(46,204,113,.45),0 0 5px 1px rgba(46,204,113,.5)}50%{box-shadow:0 0 0 5px rgba(46,204,113,.16),0 0 13px 4px rgba(46,204,113,.75)}}
+@keyframes waglow{0%,100%{box-shadow:0 0 10px rgba(37,211,102,.35)}50%{box-shadow:0 0 22px 4px rgba(37,211,102,.7)}}
+/* tier icons: soft gold glow */
+@keyframes tierglow{0%,100%{filter:drop-shadow(0 0 1px rgba(240,201,122,.25))}50%{filter:drop-shadow(0 0 3px rgba(240,201,122,1)) drop-shadow(0 0 8px rgba(240,201,122,.7))}}
+.tier-ico{animation:tierglow 2.8s ease-in-out infinite}
+.pkg-card:nth-child(2) .tier-ico{animation-delay:.5s}
+.pkg-card:nth-child(3) .tier-ico{animation-delay:1s}
+/* back-to-top: glowing arrow */
+@keyframes upglow{0%,100%{filter:drop-shadow(0 0 1px rgba(240,201,122,.3))}50%{filter:drop-shadow(0 0 3px rgba(240,201,122,1)) drop-shadow(0 0 7px rgba(240,201,122,.7))}}
+@keyframes upring{0%,100%{box-shadow:0 0 5px rgba(217,169,79,.2)}50%{box-shadow:0 0 14px rgba(217,169,79,.55)}}
+.up-ico{animation:upglow 2.2s ease-in-out infinite}
+.back-to-top{animation:upring 2.2s ease-in-out infinite}
+/* package dropdown (inside form design) */
+.enq-lbl{font-size:13.5px;color:var(--muted);margin-bottom:6px}
+.dd{position:relative}
+.dd-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;background:#0d0d0f;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:13px 14px;font:inherit;font-size:16px;cursor:pointer}
+.dd-text.has-value{color:var(--ink)}
+.dd-btn:focus-visible,.dd-btn[aria-expanded="true"]{outline:none;border-color:var(--gold)}
+.dd-chev{width:18px;height:18px;flex-shrink:0;color:var(--gold2);transition:transform .2s}
+.dd-btn[aria-expanded="true"] .dd-chev{transform:rotate(180deg)}
+.dd-menu{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;margin:0;padding:6px;list-style:none;background:#141416;border:1px solid var(--gold);border-radius:12px;box-shadow:0 18px 36px rgba(0,0,0,.6)}
+.dd-menu[hidden]{display:none}
+.dd-menu li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;min-height:56px;border-radius:8px;cursor:pointer}
+.dd-menu li+li{margin-top:2px}
+.dd-menu li:hover,.dd-menu li.active{background:rgba(217,169,79,.12)}
+.dd-menu li[aria-selected="true"]{background:rgba(217,169,79,.18)}
+.o-main{display:flex;flex-direction:column;gap:3px;min-width:0}
+.o-name{font-size:16px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.o-desc{font-size:14px;color:var(--muted)}
+.o-price{font-size:17px;font-weight:700;color:var(--gold2);white-space:nowrap}
+.o-price small{font-size:12.5px;font-weight:500;color:var(--muted)}
+.o-tag{font-size:10.5px;font-weight:700;letter-spacing:.3px;background:var(--gold2);color:#171410;border-radius:999px;padding:2px 8px}
+/* contact cards: staggered border light + tap feedback */
+.contact-row .contact-card:nth-child(2)::before{animation-delay:-1.25s}
+.contact-row .contact-card:nth-child(3)::before{animation-delay:-2.5s}
+.contact-row .contact-card:nth-child(4)::before{animation-delay:-3.75s}
+.contact-card:active{transform:scale(.98);border-color:var(--gold)}
 /* floating whatsapp */
-.wa-float{position:fixed;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 0 14px rgba(37,211,102,.45);z-index:60;transition:transform .15s}
+.wa-float{position:fixed;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 0 12px rgba(37,211,102,.4);z-index:60;transition:transform .15s;animation:waglow 2.2s ease-in-out infinite}
 .wa-float:hover{transform:scale(1.06)}
 .wa-float svg{width:26px;height:26px;fill:#0b0b0c}
+/* floating buttons: same size, same distance from both corners */
+.wa-float,.back-to-top{width:44px;height:44px;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.wa-float{left:calc(16px + env(safe-area-inset-left,0px))}
+.back-to-top{right:calc(16px + env(safe-area-inset-right,0px))}
+.wa-float svg{width:25px;height:25px}
+.back-to-top svg{width:18px;height:18px}
 /* enquiry form */
 .enq-wrap{max-width:460px;margin:32px auto 0;text-align:left;border:1px solid var(--line);border-radius:20px;padding:28px 22px;background:linear-gradient(160deg,rgba(217,169,79,.08),var(--bg2) 55%)}
-.enq-divider{border-top:1px solid var(--line);margin-top:44px}
+.enq-divider{border-top:1px solid var(--line);margin:44px -24px 0}
 .enq-title{font-size:19px;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:10px}
 .enq-title svg{width:22px;height:22px;flex-shrink:0;stroke:var(--gold2)}
 .enq-sub{color:var(--muted);font-size:14px;text-align:center;margin-top:6px}
@@ -318,7 +362,7 @@ footer .gold{color:var(--gold2)}
   <div class="sec-title"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"></path><polyline points="3 8 12 13 21 8"></polyline><line x1="12" y1="13" x2="12" y2="21"></line></svg>Monthly Packages</div>
   <div class="pkg-grid">
     <div class="pkg-card">
-      <div class="pkg-tier"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 4 14 11 14 10 22 20 9 13 9 13 2"></polygon></svg>Starter</div>
+      <div class="pkg-tier"><svg class="tier-ico" viewBox="0 0 24 24" fill="none" stroke="var(--gold2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 4 14 11 14 10 22 20 9 13 9 13 2"></polygon></svg>Starter</div>
       <div class="pkg-price">₹10,000<span style="font-size:14px;color:var(--muted);font-weight:500">/mo</span></div>
       <div class="pkg-ads">5 Premium AI Ad Creatives</div>
       <div class="pkg-sub">
@@ -329,7 +373,7 @@ footer .gold{color:var(--gold2)}
     </div>
     <div class="pkg-card featured">
       <div class="pkg-badge">Best Value</div>
-      <div class="pkg-tier"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 6"></polyline><polyline points="15 6 21 6 21 12"></polyline></svg>Growth</div>
+      <div class="pkg-tier"><svg class="tier-ico" viewBox="0 0 24 24" fill="none" stroke="var(--gold2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 6"></polyline><polyline points="15 6 21 6 21 12"></polyline></svg>Growth</div>
       <div class="pkg-price">₹20,000<span style="font-size:14px;color:var(--muted);font-weight:500">/mo</span></div>
       <div class="pkg-ads">10 Premium AI Ad Creatives</div>
       <div class="pkg-sub">
@@ -340,7 +384,7 @@ footer .gold{color:var(--gold2)}
       </div>
     </div>
     <div class="pkg-card">
-      <div class="pkg-tier"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c3 1.5 5 4.5 5 8.5 0 2-1 4-2 5l-3 3-3-3c-1-1-2-3-2-5 0-4 2-7 5-8.5z"/><circle cx="12" cy="10" r="1.6"/><path d="M8.5 14.5 6 17l1-3.5"/><path d="M15.5 14.5 18 17l-1-3.5"/></svg>Pro</div>
+      <div class="pkg-tier"><svg class="tier-ico" viewBox="0 0 24 24" fill="none" stroke="var(--gold2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c3 1.5 5 4.5 5 8.5 0 2-1 4-2 5l-3 3-3-3c-1-1-2-3-2-5 0-4 2-7 5-8.5z"/><circle cx="12" cy="10" r="1.6"/><path d="M8.5 14.5 6 17l1-3.5"/><path d="M15.5 14.5 18 17l-1-3.5"/></svg>Pro</div>
       <div class="pkg-price">₹30,000<span style="font-size:14px;color:var(--muted);font-weight:500">/mo</span></div>
       <div class="pkg-ads">15 Premium AI Ad Creatives</div>
       <div class="pkg-sub">
@@ -433,15 +477,19 @@ footer .gold{color:var(--gold2)}
           <option>Snack Brands</option><option>Sports Nutrition</option><option>Hotels</option><option>Other</option>
         </select>
       </label>
-      <label>Package *
-        <select id="ePkg">
-          <option value="">Choose a package</option>
-          <option>Starter - ₹10,000/mo - 5 ads</option>
-          <option>Growth - ₹20,000/mo - 10 ads + 1 bonus ad</option>
-          <option>Pro - ₹30,000/mo - 15 ads + 1 bonus ad</option>
-          <option>Not sure, guide me</option>
-        </select>
-      </label>
+      <div class="enq-field">
+        <div class="enq-lbl" id="pkgLbl">Package *</div>
+        <div class="dd">
+          <button type="button" class="dd-btn" id="pkgBtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="pkgLbl pkgBtnText"><span class="dd-text" id="pkgBtnText">Choose a package</span><svg class="dd-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="dd-menu" id="pkgMenu" role="listbox" aria-labelledby="pkgLbl" hidden>
+            <li role="option" aria-selected="false" data-value="Starter - ₹10,000/mo - 5 ads"><span class="o-main"><span class="o-name">Starter</span><span class="o-desc">5 ads</span></span><span class="o-price">₹10,000<small>/mo</small></span></li>
+            <li role="option" aria-selected="false" data-value="Growth - ₹20,000/mo - 10 ads + 1 bonus ad"><span class="o-main"><span class="o-name">Growth<span class="o-tag">Best Value</span></span><span class="o-desc">10 ads + 1 bonus ad</span></span><span class="o-price">₹20,000<small>/mo</small></span></li>
+            <li role="option" aria-selected="false" data-value="Pro - ₹30,000/mo - 15 ads + 1 bonus ad"><span class="o-main"><span class="o-name">Pro</span><span class="o-desc">15 ads + 1 bonus ad</span></span><span class="o-price">₹30,000<small>/mo</small></span></li>
+            <li role="option" aria-selected="false" data-value="Not sure, guide me"><span class="o-main"><span class="o-name">Not sure, guide me</span></span></li>
+          </ul>
+          <input type="hidden" id="ePkg" value="">
+        </div>
+      </div>
       <label>Tell me about your project (optional)<textarea id="eMsg" rows="3" placeholder="Your product, audience or anything else I should know"></textarea></label>
       <label class="enq-consent"><input type="checkbox" id="eConsent"><span>I agree to share these details with Raj Sharma and be contacted on WhatsApp about this project. *</span></label>
       <div class="enq-err" id="eErr" role="alert"></div>
@@ -457,7 +505,7 @@ footer .gold{color:var(--gold2)}
 
 <a class="wa-float" href="https://wa.me/918936016634?text=Hi%20Raj!%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.3.6 4.4 1.7 6.3L4 29l7.9-1.6c1.8 1 3.9 1.5 6.1 1.5 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-2 0-3.9-.5-5.5-1.5l-.4-.2-4.6.9 1-4.5-.3-.4C5.1 17.5 4.6 16.3 4.6 15c0-6.3 5.1-11.4 11.4-11.4S27.4 8.7 27.4 15 22.3 24.8 16 24.8zm6.3-8.5c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7.1-.1.3-.4.5-.5.2-.2.2-.3.3-.5.1-.2.1-.4 0-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.9 1.2 3.1c.2.2 2.2 3.4 5.4 4.7.8.3 1.4.5 1.8.6.8.3 1.5.2 2 .1.6-.1 2-.8 2.3-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg></a>
 
-<button class="back-to-top" id="backToTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg></button>
+<button class="back-to-top" id="backToTop" aria-label="Back to top"><svg class="up-ico" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg></button>
 <script>
 const toggle=document.getElementById("navtoggle"), links=document.getElementById("navlinks");
 toggle.addEventListener("click",()=>links.classList.toggle("open"));
@@ -474,11 +522,27 @@ window.addEventListener("scroll",()=>{
 });
 backToTop.addEventListener("click",()=>{window.scrollTo({top:0,behavior:"smooth"});});
 
+(function(){
+  const btn=document.getElementById("pkgBtn"),menu=document.getElementById("pkgMenu"),hid=document.getElementById("ePkg"),txt=document.getElementById("pkgBtnText");
+  const opts=[...menu.querySelectorAll('[role="option"]')];let idx=0;
+  const mark=()=>opts.forEach((o,i)=>o.classList.toggle("active",i===idx));
+  const open=()=>{menu.hidden=false;btn.setAttribute("aria-expanded","true");const sel=opts.findIndex(o=>o.getAttribute("aria-selected")==="true");idx=sel<0?0:sel;mark();menu.scrollIntoView({block:"nearest"});};
+  const close=()=>{menu.hidden=true;btn.setAttribute("aria-expanded","false");};
+  const pick=o=>{opts.forEach(x=>x.setAttribute("aria-selected",x===o?"true":"false"));hid.value=o.dataset.value;txt.textContent=o.dataset.value;txt.classList.add("has-value");btn.classList.remove("invalid");close();btn.focus();};
+  btn.addEventListener("click",()=>menu.hidden?open():close());
+  opts.forEach(o=>o.addEventListener("click",()=>pick(o)));
+  btn.addEventListener("keydown",e=>{
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(menu.hidden){open();}else{idx=(idx+(e.key==="ArrowDown"?1:-1)+opts.length)%opts.length;mark();}}
+    else if(e.key==="Enter"&&!menu.hidden){e.preventDefault();pick(opts[idx]);}
+    else if(e.key==="Escape"){close();}
+  });
+  document.addEventListener("click",e=>{if(!menu.hidden&&!btn.contains(e.target)&&!menu.contains(e.target))close();});
+})();
 document.getElementById("eSend").addEventListener("click",()=>{
   const el=id=>document.getElementById(id), v=id=>el(id).value.trim();
   const need=[["eName","your name"],["eBrand","your brand"],["eInd","your industry"],["ePkg","a package"]];
   let first=null, missing=[];
-  need.forEach(([id,label])=>{const bad=!v(id); el(id).classList.toggle("invalid",bad); if(bad){missing.push(label); first=first||el(id);}});
+  need.forEach(([id,label])=>{const bad=!v(id); const tg=id==="ePkg"?el("pkgBtn"):el(id); tg.classList.toggle("invalid",bad); if(bad){missing.push(label); first=first||tg;}});
   const err=el("eErr");
   if(missing.length){err.textContent="Please fill: "+missing.join(", ")+".";first.focus();return;}
   if(!el("eConsent").checked){err.textContent="Please tick the checkbox to continue.";el("eConsent").focus();return;}
